@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- The homepage is one SSR route composed from `src/components/site/*`; section copy and lists live in `src/components/site/data.ts`. Why: content edits stay in one place.
+- Scroll motion is GSAP ScrollTrigger + Lenis, set up once in `site-motion.tsx` and driven by `data-lines`, `data-reveal`, `data-stagger`, `data-parallax`, `data-rule` attributes; `motion` is used only for nav state transitions. Why: one timing system, and every animation is skipped under `prefers-reduced-motion`.
+- The 3D hero (`hero-scene.tsx`, three.js + React Three Fiber) is loaded with `React.lazy` behind `<ClientOnly>` and lit by in-code `Lightformer`s, never a remote environment preset. Before changing it, read the `3d-game` skill when it is in your skill list. Why: the canvas must stay off the server, and rendering faults have non-obvious causes.
+- Colours, gradients and fonts are tokens in `src/styles.css`; components use them, except three.js material colours.

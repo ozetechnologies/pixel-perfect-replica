@@ -1,23 +1,50 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { Contact } from "@/components/site/contact";
+import { Footer } from "@/components/site/footer";
+import { Hero } from "@/components/site/hero";
+import { Nav } from "@/components/site/nav";
+import { Industries, Intro, Process, Tech, Why } from "@/components/site/sections";
+import { Services } from "@/components/site/services";
+import { Showcase } from "@/components/site/showcase";
+import { Cursor, SiteMotion } from "@/components/site/site-motion";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
+const title = "OZE Technologies — We Engineer What's Next";
+const description =
+  "Custom software, web and mobile apps, AI solutions, SaaS, ERP and CRM — engineered by OZE Technologies. Tell us what you're planning.";
+
+// No og:image here, so hosting can supply the project's social preview.
 export const Route = createFileRoute("/")({
-  component: Index,
+  head: () => ({
+    meta: [
+      { title },
+      { name: "description", content: description },
+      { property: "og:title", content: title },
+      { property: "og:description", content: description },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
+  component: Home,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
+function Home() {
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
+    <div className="relative">
+      <Cursor />
+      <Nav />
+      <main>
+        <Hero />
+        <Intro />
+        <Services />
+        <Showcase />
+        <Tech />
+        <Industries />
+        <Process />
+        <Why />
+        <Contact />
+      </main>
+      <Footer />
+      <SiteMotion />
     </div>
   );
 }
